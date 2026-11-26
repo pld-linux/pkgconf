@@ -4,11 +4,11 @@
 
 Summary:	Package compiler and linker metadata toolkit
 Name:		pkgconf
-Version:	1.3.5
-Release:	0.1
+Version:	3.0.11
+Release:	1
 License:	ISC
 Source0:	https://distfiles.dereferenced.org/pkgconf/%{name}-%{version}.tar.xz
-# Source0-md5:	cd3f3b2328996eb7eac4ab24f58989ba
+# Source0-md5:	d5c53daae80ef33dd46108af84f65e0a
 Group:		Development/Tools
 URL:		http://pkgconf.org/
 BuildRequires:	autoconf
@@ -17,10 +17,6 @@ BuildRequires:	gcc
 BuildRequires:	libtool
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
-%if %{with tests}
-BuildRequires:	%{_bindir}/kyua
-BuildRequires:	atf-tests
-%endif
 Requires:	libpkgconf = %{version}-%{release}
 # This is defined within pkgconf code as a virtual pc (just like in pkgconfig)
 Provides:	pkgconfig(pkgconf) = %{version}
@@ -87,14 +83,23 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %doc README.md AUTHORS NEWS
 %attr(755,root,root) %{_bindir}/%{name}
+%attr(755,root,root) %{_bindir}/bomtool
+%attr(755,root,root) %{_bindir}/pccritic
+%attr(755,root,root) %{_bindir}/spdxtool
 %{_mandir}/man1/%{name}.1*
+%{_mandir}/man1/bomtool.1*
+%{_mandir}/man1/pccritic.1*
+%{_mandir}/man1/spdxtool.1*
+%{_mandir}/man5/pc.5*
+%{_mandir}/man5/pkgconf-personality.5*
+%{_mandir}/man7/pkg.m4.7*
 %{_aclocaldir}/pkg.m4
 
 %files -n libpkgconf
 %defattr(644,root,root,755)
 %doc COPYING
 %attr(755,root,root) %{_libdir}/libpkgconf.so.*.*.*
-%ghost %{_libdir}/libpkgconf.so.2
+%ghost %{_libdir}/libpkgconf.so.8
 
 %files -n libpkgconf-devel
 %defattr(644,root,root,755)
